@@ -21,23 +21,21 @@ export function usePokemonList(pageSize: number) {
       .then((data) => {
         // later pages are added to the end of the prev list
         setItems((prev) => (query.page === 1 ? data : [...prev, ...data]));
-        // set to false indicates the last page
+        // false indicates its the last page
         setHasMore(data.length === pageSize);
         setStatus("idle");
       })
       .catch(() => {
-        if (controller.signal.aborted) return; //when we cancel
+        if (controller.signal.aborted) return;
         setStatus("error");
       });
 
-    // Runs before the next fetch (or on unmount): cancel this one so an old,
-    // slow response can never overwrite a newer one.
     return () => controller.abort();
   }, [query, pageSize]);
 
   const changeSearch = useCallback(
     (search: string) => {
-      if (search === query.search) return; // same search: nothing to do
+      if (search === query.search) return; // same query
       setItems([]);
       setStatus("loading");
       setQuery({ search, page: 1 });
@@ -51,7 +49,7 @@ export function usePokemonList(pageSize: number) {
     setQuery((q) => ({ ...q, page: q.page + 1 }));
   }, [status, hasMore]);
 
-  // Same query, new object: React sees a change and the effect runs again.
+  // Reset query, useEffect runs again.
   const retry = useCallback(() => {
     setStatus("loading");
     setQuery((q) => ({ ...q }));

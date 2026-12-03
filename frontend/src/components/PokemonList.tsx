@@ -5,7 +5,7 @@ import { usePokemonList } from "@/hooks/usePokemonList";
 import { PokemonCard } from "./PokemonCard";
 import { SearchBar } from "./SearchBar";
 
-const PAGE_SIZE = 24; // 8 rows of 3
+const PAGE_SIZE = 24;
 
 export function PokemonList() {
   const { items, status, hasMore, search, changeSearch, loadMore, retry } = usePokemonList(PAGE_SIZE);
@@ -20,7 +20,7 @@ export function PokemonList() {
       (entries) => {
         if (entries[0].isIntersecting) loadMore();
       },
-      { rootMargin: "400px" }, // start loading a bit before end
+      { rootMargin: "400px" }, // start loading a bit before reaching end
     );
     observer.observe(sentinel);
     return () => observer.disconnect();
