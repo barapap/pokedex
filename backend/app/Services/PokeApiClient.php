@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Exceptions\PokeApiException;
+use App\Exceptions\PokeApiExceptions;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Pool;
 use Illuminate\Http\Client\Response;
@@ -72,9 +72,8 @@ class PokeApiClient
             foreach ($missing as $ref) {
                 $response = $responses[$ref['name']];
 
-                // A failed connection comes back as an exception object, not a Response.
                 if (! $response instanceof Response || $response->failed()) {
-                    throw new PokeApiException("Could not load details for {$ref['name']}");
+                    throw new PokeApiExceptions("Could not load details for {$ref['name']}");
                 }
 
                 $found[$ref['name']] = $response->json();
@@ -91,11 +90,11 @@ class PokeApiClient
         try {
             $response = Http::timeout($this->timeout)->acceptJson()->get($url, $query);
         } catch (ConnectionException $e) {
-            throw new PokeApiException('PokeAPI did not respond', previous: $e);
+            throw new PokeApiExceptions('PokeAPI did not respond', previous: $e);
         }
 
         if ($response->failed()) {
-            throw new PokeApiException("PokeAPI returned {$response->status()}");
+            throw new PokeApiExceptions("PokeAPI returned {$response->status()}");
         }
 
         return $response->json();

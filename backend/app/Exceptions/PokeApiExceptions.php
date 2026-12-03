@@ -10,8 +10,7 @@ class PokeApiExceptions extends RuntimeException{
     public function render(): JsonResponse
     {
         return response()->json([
-            'message' => 'PokeApi is not available',
-            'status' => 'bad_gateway',
+            'message' => 'Could not load Pokémon from PokeAPI. Please try again.'
         ], 502);
     }
 }
