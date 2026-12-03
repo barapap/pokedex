@@ -111,11 +111,14 @@ Every PokeAPI response is **cached for 24 hours** (file cache). The first reques
 
 ## Project structure
 
-```json
+```text
 pokedex/
 ├── .gitignore
 ├── .nvmrc
+├── AI_USAGE.md
 ├── README.md
+├── docs/
+│   └── screenshot.png
 ├── backend/                         (Laravel)
 │   ├── app/
 │   │   ├── Exceptions/PokeApiException.php
@@ -143,16 +146,17 @@ pokedex/
 
 ## Decisions
 
-- Kept the exact response shape from the brief (plain array)…
-- Image: `sprites.other['official-artwork'].front_default` (the brief says `office-artwork`, a typo), falls back to `sprites.front_default`
-- Search runs on the backend across all Pokémon…
-- Sticky layout…
+- **Response shape:** Kept the exact plain-array response format from the brief without wrapping it in a `{ data, total }` object; the frontend detects the end of the list when a page returns fewer items than `limit`.
+- **Image fallback:** Mapped `sprites.other['official-artwork'].front_default` (correcting the brief's `office-artwork` typo) with a fallback to `sprites.front_default`.
+- **Backend search:** Filtered across a cached list of all Pokémon names on the backend so search works across the entire Pokédex rather than only already-loaded cards.
+- **Sticky layout:** Used `position: sticky` so the side artwork and search bar scroll with the top banners first, then lock into place.
+
 
 ## What I'd do next
 
-- Add a Pokémon detail modal/drawer on card click showing stats, abilities, and cries.
-- Switch from file cache to Redis and add rate limiting (throttle) on /api/pokemons for production readiness. (scalability)
-- Add type filter pills (e.g., Fire, Water, Grass) alongside the text search. (opening up options for query)
+- **Pokémon detail view:** Add a modal or drawer on card click showing base stats, abilities, and cries (all already available in the PokeAPI payload - https://pokeapi.co/v2#Pokemon).
+- **Production caching & rate limiting:** Switch from file cache to Redis (for faster, shared caching across multiple server instances) and add rate limiting (`throttle`) on `/api/pokemons` as traffic scales.
+- **Type filtering:** Add type filter pills (e.g., Fire, Water, Grass) alongside the text search to support multi-attribute querying.
 
 ## AI usage
 
