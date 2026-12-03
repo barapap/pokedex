@@ -34,5 +34,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-
+    'pokeapi' => [
+        'base_url' => env('POKEAPI_BASE_URL', 'https://pokeapi.co/api/v2/'),
+        'timeout' => (int) env('POKEAPI_TIMEOUT', 10),
+        'cache_ttl' => (int) env('POKEAPI_CACHE_TTL', 60 * 60 * 24),
+    ],
 ];
